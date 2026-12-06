@@ -1,8 +1,8 @@
 /**
  * Implements a generic queue.
  * 
- * @author (names)
- * @version (date)
+ * @author Daniel Millman
+ * @version 12/6/26
  */
 public class Queue<E> implements QueueInterface<E>
 {
@@ -25,6 +25,30 @@ public class Queue<E> implements QueueInterface<E>
 
     public Queue()
     {
+        head = null;
+        tail = null;
+    }
+
+    public void enqueue(E element){
+        if(head == null){
+            head = new Node<E>(element, null);
+            tail = head;
+        }
+        else{
+            Node<E> addNode = new Node(element, head);
+            head = addNode;
+        }
+    }
+
+    public E getFront(){
+        return tail.value;
+    }
+
+    public boolean isEmpty(){
+        return tail == null ? true : false;
+    }
+
+    public void clear(){
         head = null;
         tail = null;
     }
