@@ -27,6 +27,11 @@ public class Stack<E> implements StackInterface<E>
     }
 
     //add the required methods here
+    /**    
+     * adds an element to the top of the stack
+     * 
+     * @param element to add to the stack
+     */
     public void push(E element){
         if(head == null){
             head = new Node<E>(element, null);
@@ -37,24 +42,48 @@ public class Stack<E> implements StackInterface<E>
         }
     }
 
+    /**    
+     * removes and returns an element at the top of the stack
+     * 
+     * @param element to remove from the stack
+     * @return element that was removed
+     */
     public E pop(){
         E retVal = head.value;
         head = head.next;
         return retVal;
     }
-
+    /**
+     * return the value at the top of the stack, if there is no values return null
+     * 
+     * @return top value if there is one, otherwise null
+     */
     public E peek(){
         return head != null ? head.value : null;
     }
-
+    /**    
+     * return true of the stack is empty and false if there are values
+     * 
+     * @return true or false if the Stack is empty or not
+     */
     public boolean isEmpty(){
         return head == null ? true : false;
     }
 
+    /**
+     * emptys the stack
+     * 
+     */
     public void clear(){
         head = null;
     }
     
+    /**
+     * returns the index of the item in the stack starting at index 1
+     * 
+     * @param obj to search for in the stack
+     * @return index of the desired element in the stack
+     */
     public int search(Object obj){
         int retVal = -1;
         E searchVal = (E) obj;
@@ -76,6 +105,10 @@ public class Stack<E> implements StackInterface<E>
         return retVal;
     }
 
+    /**
+     * returns the String version of the stack with each element followed by a space
+     * 
+     */
     public String toString(){
         StringBuffer retString = new StringBuffer("");
         if(head != null){
