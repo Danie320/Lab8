@@ -1,8 +1,8 @@
 /**
  * Implements a generic stack.  
  * 
- * @author (names)
- * @version (date)
+ * @author Daniel Millman   
+ * @version 12/6/26
  */
 public class Stack<E> implements StackInterface<E>
 {
@@ -26,4 +26,19 @@ public class Stack<E> implements StackInterface<E>
     }
 
     //add the required methods here
+    public void push(E element){
+        if(head == null){
+            head = new Node<E>(element, null);
+        }
+        else{
+            Node<E> addNode = new Node(element, head);
+            head = addNode;
+        }
+    }
+
+    public E pop(){
+        E retVal = head.value;
+        head = head.next;
+        return retVal;
+    }
 }
