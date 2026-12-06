@@ -30,6 +30,11 @@ public class Queue<E> implements QueueInterface<E>
         tail = null;
     }
 
+    /**
+     * adds and element to the back of the queue
+     * 
+     * @param element to add to the back of queue
+     */
     public void enqueue(E element){
         if(head == null){
             head = new Node<E>(element, null);
@@ -42,19 +47,38 @@ public class Queue<E> implements QueueInterface<E>
         }
     }
 
+    /**
+     * returns the front of the queue without removing it
+     * 
+     * @return the next in line of the queue
+     */
     public E getFront(){
         return tail != null ? tail.value : null;
     }
 
+    /**
+     * returns true if the list is empty and false otherwise
+     * 
+     * @return true if the list is empty and false if there's data
+     */
     public boolean isEmpty(){
         return tail == null ? true : false;
     }
 
+    /**
+     * removes everything in the list
+     *
+     */
     public void clear(){
         head = null;
         tail = null;
     }
 
+    /**
+     * dequeues the next in the queue and returns that value
+     * 
+     * @return the value that was taken out of the queue
+     */
     public E dequeue(){
         E retVal;
         if(tail == head){
@@ -69,6 +93,11 @@ public class Queue<E> implements QueueInterface<E>
         return retVal;
     }
 
+    /**
+     * returns a string of all the elements in the queue from front to back and an empty string if it's empty
+     * 
+     * @return a string of the elements from front of queue to back
+     */
     public String toString(){
         StringBuffer ret = new StringBuffer();
         if(head != null){
