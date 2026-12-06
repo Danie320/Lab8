@@ -1,3 +1,4 @@
+import java.lang.StringBuffer;
 /**
  * Implements a generic stack.  
  * 
@@ -73,5 +74,19 @@ public class Stack<E> implements StackInterface<E>
             }
         }
         return retVal;
+    }
+
+    public String toString(){
+        StringBuffer retString = new StringBuffer("");
+        if(head != null){
+            Node<E> finger = head;
+            while (finger != null){
+                retString.append(finger.value);
+                retString.append(" ");
+                finger = finger.next;
+            }
+            retString.delete(retString.length() - 1, retString.length());
+        }
+        return retString.toString();
     }
 }
