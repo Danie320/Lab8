@@ -41,4 +41,16 @@ public class Stack<E> implements StackInterface<E>
         head = head.next;
         return retVal;
     }
+
+    public E peek(){
+        return head.value;
+    }
+
+    public boolean isEmpty(){
+        return head == null ? true : false;
+    }
+
+    public void clear(){
+        head = null;
+    }
 }
