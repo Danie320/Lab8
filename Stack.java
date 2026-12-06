@@ -44,7 +44,7 @@ public class Stack<E> implements StackInterface<E>
     }
 
     public E peek(){
-        return head.value;
+        return head != null ? head.value : null;
     }
 
     public boolean isEmpty(){
