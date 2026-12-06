@@ -1,3 +1,4 @@
+import java.lang.StringBuffer;
 /**
  * Implements a generic queue.
  * 
@@ -36,12 +37,13 @@ public class Queue<E> implements QueueInterface<E>
         }
         else{
             Node<E> addNode = new Node(element, head);
+            head.previous = addNode;
             head = addNode;
         }
     }
 
     public E getFront(){
-        return tail.value;
+        return tail != null ? tail.value : null;
     }
 
     public boolean isEmpty(){
@@ -51,5 +53,33 @@ public class Queue<E> implements QueueInterface<E>
     public void clear(){
         head = null;
         tail = null;
+    }
+
+    public E dequeue(){
+        E retVal;
+        if(tail == head){
+            retVal = head.value;
+            head = null;
+            tail = null;
+        }
+        else{
+            retVal = tail.value;
+            tail = tail.previous;
+        }
+        return retVal;
+    }
+
+    public String toString(){
+        StringBuffer ret = new StringBuffer();
+        if(head != null){
+            Node<E> finger = tail;
+            while(finger != null){
+                ret.append(finger.value);
+                ret.append(" ");
+                finger = finger.previous;
+            }
+            ret.delete(ret.length() - 1, ret.length());
+        }
+        return ret.toString();
     }
 }
